@@ -1,0 +1,108 @@
+<Window x:Class="VmScribe.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="虚拟机听写" Width="860" Height="662" MinHeight="570" MinWidth="744"
+        Background="#F3F6F8" FontFamily="Microsoft YaHei UI" FontSize="14" Foreground="#172E3A"
+        WindowStartupLocation="CenterScreen" UseLayoutRounding="True" TextOptions.TextFormattingMode="Display">
+  <Window.Resources>
+    <SolidColorBrush x:Key="Teal" Color="#00796C"/>
+    <SolidColorBrush x:Key="Muted" Color="#576E7B"/>
+    <Style TargetType="Button">
+      <Setter Property="Foreground" Value="#1D5360"/>
+      <Setter Property="Background" Value="#E8F0F3"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Height" Value="38"/>
+      <Setter Property="Padding" Value="15,0"/>
+      <Setter Property="Template">
+        <Setter.Value><ControlTemplate TargetType="Button">
+          <Border Background="{TemplateBinding Background}" CornerRadius="7" Padding="{TemplateBinding Padding}" x:Name="Box">
+            <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center"/>
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Box" Property="Opacity" Value=".82"/></Trigger>
+            <Trigger Property="IsPressed" Value="True"><Setter TargetName="Box" Property="Opacity" Value=".68"/></Trigger>
+            <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Box" Property="Opacity" Value=".45"/></Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate></Setter.Value>
+      </Setter>
+    </Style>
+    <Style TargetType="Border" x:Key="Panel">
+      <Setter Property="Background" Value="White"/><Setter Property="CornerRadius" Value="12"/>
+      <Setter Property="BorderBrush" Value="#DFE7EB"/><Setter Property="BorderThickness" Value="1"/>
+    </Style>
+  </Window.Resources>
+  <Grid Margin="26,20,26,16">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition/>
+      <RowDefinition Height="Auto"/>
+    </Grid.RowDefinitions>
+    <DockPanel Margin="0,0,0,18" LastChildFill="False">
+      <Border Background="{StaticResource Teal}" CornerRadius="12" Width="46" Height="46">
+        <Path Stroke="White" StrokeThickness="3" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+              VerticalAlignment="Center" HorizontalAlignment="Center" Data="M2,12 L2,18 M8,6 L8,24 M14,2 L14,28 M20,9 L20,21 M26,12 L26,18"/>
+      </Border>
+      <StackPanel Margin="13,0,0,0">
+        <TextBlock FontSize="22" FontWeight="Bold" Text="虚拟机听写"/>
+        <TextBlock FontSize="12" Foreground="{StaticResource Muted}" Text="VMware Workstation   /   中英双语   ·   本地识别"/>
+      </StackPanel>
+      <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" VerticalAlignment="Center">
+        <Ellipse Name="Dot" Width="9" Height="9" Fill="#8A9CA5" Margin="0,0,8,0"/>
+        <TextBlock Name="State" Text="准备就绪" Foreground="{StaticResource Muted}" VerticalAlignment="Center"/>
+        <TextBlock Name="Elapsed" Text="00:00:00" Margin="18,0,0,0" FontFamily="Consolas" FontSize="21" VerticalAlignment="Center"/>
+      </StackPanel>
+    </DockPanel>
+    <Border Grid.Row="1" Style="{StaticResource Panel}" Padding="19,15,19,13" Margin="0,0,0,14">
+      <StackPanel>
+        <Grid>
+          <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+          <TextBlock Text="虚拟机" FontWeight="DemiBold" Margin="0,0,14,0" VerticalAlignment="Center"/>
+          <ComboBox Name="Targets" Grid.Column="1" DisplayMemberPath="Label" VerticalContentAlignment="Center" Padding="9,4" FontSize="13" Background="White" BorderBrush="#C8D6DB" ToolTip="每个 PID 对应一个虚拟机进程，右侧为启动时间"/>
+          <Button Name="Refresh" Grid.Column="2" Content="刷新" Margin="10,0,12,0" Click="Reload"/>
+          <Button Name="Toggle" Grid.Column="3" Content="开始转写" Click="Switch" Foreground="White" Background="{StaticResource Teal}" FontWeight="Bold" Width="126"/>
+        </Grid>
+        <DockPanel Margin="0,13,0,0">
+          <TextBlock DockPanel.Dock="Left" Text="音量" FontSize="12" Foreground="{StaticResource Muted}"/>
+          <Border DockPanel.Dock="Left" Width="100" Background="#E4ECEF" Height="6" CornerRadius="3" Margin="10,0,16,0">
+            <Border Name="Level" HorizontalAlignment="Left" Background="#11A58E" Width="0" CornerRadius="3"/>
+          </Border>
+          <TextBlock Name="Help" FontSize="12" TextTrimming="CharacterEllipsis" Foreground="{StaticResource Muted}"/>
+        </DockPanel>
+      </StackPanel>
+    </Border>
+    <Border Grid.Row="2" Style="{StaticResource Panel}">
+      <Grid>
+        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+        <DockPanel Margin="20,13,20,12" LastChildFill="False">
+          <TextBlock Text="转写记录" FontWeight="Bold" FontSize="16" VerticalAlignment="Center"/>
+          <TextBlock Name="Count" Text="0 段" Foreground="{StaticResource Muted}" Margin="10,2,0,0" VerticalAlignment="Center"/>
+          <Button DockPanel.Dock="Right" Name="Copy" Click="CopyAll" Content="复制全文" FontSize="13" Height="30" Padding="12,0" IsEnabled="False"/>
+        </DockPanel>
+        <Border Grid.Row="1" BorderBrush="#E8EEF0" BorderThickness="0,1,0,0" Padding="19,10,8,10">
+          <Grid>
+            <TextBox Name="Transcript" FontFamily="Consolas, Microsoft YaHei UI" FontSize="16" TextWrapping="Wrap"
+                     Foreground="#203846" IsReadOnly="True" Background="Transparent" BorderThickness="0"
+                     VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="0,4,8,0"
+                     TextBlock.LineHeight="28" TextBlock.LineStackingStrategy="BlockLineHeight"/>
+            <StackPanel Name="Empty" HorizontalAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False">
+              <Path Data="M0,16 L0,22 M8,11 L8,27 M16,6 L16,32 M24,13 L24,25 M32,1 L32,37 M40,8 L40,30 M48,12 L48,26 M56,16 L56,22"
+                    Stroke="#75B6AD" StrokeThickness="4" StrokeStartLineCap="Round" StrokeEndLineCap="Round" HorizontalAlignment="Center"/>
+              <TextBlock Name="Prompt" Text="开始转写后，在虚拟机内播放语音" FontSize="15" Margin="0,15,0,0" HorizontalAlignment="Center"/>
+              <TextBlock Text="只捕获所选虚拟机的播放声音，原始音频不会保存" Margin="0,6,0,0" FontSize="12" Foreground="{StaticResource Muted}" HorizontalAlignment="Center"/>
+            </StackPanel>
+          </Grid>
+        </Border>
+        <Border Grid.Row="2" Background="#EDF8F6" Padding="15,11,15,12" Margin="12,0,12,12" CornerRadius="8">
+          <DockPanel>
+            <TextBlock Text="实时" Foreground="{StaticResource Teal}" FontWeight="Bold" Margin="0,3,18,0"/>
+            <ScrollViewer Name="LiveView" MaxHeight="90" VerticalScrollBarVisibility="Auto">
+              <TextBlock Name="Live" Text="等待开始" TextWrapping="Wrap" FontSize="17" LineHeight="26" Foreground="#176559"/>
+            </ScrollViewer>
+          </DockPanel>
+        </Border>
+      </Grid>
+    </Border>
+    <DockPanel Grid.Row="3" Margin="2,12,2,0">
+      <Button DockPanel.Dock="Right" Height="34" FontSize="13" Content="打开保存目录" Click="Folder"/>
+      <TextBlock Name="FileInfoText" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" FontSize="12" Foreground="{StaticResource Muted}" Margin="0,0,12,0"/>
+    </DockPanel>
+  </Grid>
+</Window>

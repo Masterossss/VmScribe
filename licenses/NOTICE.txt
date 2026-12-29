@@ -1,0 +1,16 @@
+Speech engine: sherpa-onnx 1.13.5, Apache-2.0
+Copyright (c) The Next-gen Kaldi development team, Xiaomi Corporation and contributors
+https://www.nuget.org/packages/org.k2fsa.sherpa.onnx/1.13.5
+https://www.nuget.org/packages/org.k2fsa.sherpa.onnx.runtime.win-x64/1.13.5
+https://github.com/k2-fsa/sherpa-onnx
+
+ONNX Runtime, Copyright Microsoft Corporation, MIT
+https://github.com/microsoft/onnxruntime
+
+Streaming Zipformer Chinese-English model, Apache-2.0
+https://huggingface.co/csukuangfj/sherpa-onnx-streaming-zipformer-bilingual-zh-en-2023-02-20/tree/98590b7ed6443e77b714204da2757d75e1a642f4
+Weights unchanged. Local filenames:
+  encoder.onnx = encoder-epoch-99-avg-1.int8.onnx
+  decoder.onnx = decoder-epoch-99-avg-1.onnx
+  joiner.onnx  = joiner-epoch-99-avg-1.int8.onnx
+  tokens.txt   = tokens.txt

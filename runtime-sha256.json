@@ -1,0 +1,9 @@
+{
+  "onnxruntime.dll": "b9f6713c3602a4742680a7e6a77e3f9ac4a676ad9447bce609e53efcda795d7e",
+  "sherpa-onnx-c-api.dll": "eb94a15429dcb830374e0ae5c9e646f98985c67dd7eff9e8b802439ec4ea9388",
+  "sherpa-onnx.dll": "74159acf873a449491363aa4670a8ee8c51ccfa825cadea77710f273d9477919",
+  "decoder.onnx": "2e3b5ec371f8899ee6acd829fd753ba45772df57a91bdf37cde3136354e7db7d",
+  "encoder.onnx": "8fa764187a261844f859d7143ebaa563af5d10adfece4c18a8f414c88cba2a9b",
+  "joiner.onnx": "1ed689c5ed19dbaa725d9d191bb4822b5f4855a39e1ffd28cbc1f340d25b2ee0",
+  "tokens.txt": "a8e0e4ec53810e433789b54a5c0134a7eaa2ffca595a6334d54c00da858841d3"
+}
